@@ -2,23 +2,29 @@
 // Provides offline support and caching for Speed and Position app
 
 const CACHE_NAME = 'speed-and-position-v2'
-const urlsToCache = ['/', '/index.html', '/manifest.json']
 
-// Install event - cache essential resources
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => {
-        console.log('Service Worker: Caching essential files')
-        return cache.addAll(urlsToCache)
-      })
-      .catch((err) => {
-        console.error('Service Worker: Failed to cache files', err)
-      })
+// Caches the page together with the scripts and styles it names. Their file
+// names change with every build, so they are read from the page itself.
+const precache = async () => {
+  const page = await fetch('/', { cache: 'reload' })
+  if (!page.ok) {
+    throw new Error(`Could not fetch the page: ${page.status}`)
+  }
+  const html = await page.clone().text()
+  const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(
+    ([, url]) => url
   )
-  // Activate immediately
-  self.skipWaiting()
+
+  const cache = await caches.open(CACHE_NAME)
+  await cache.addAll(['/manifest.json', ...assets])
+  await cache.put('/index.html', page.clone())
+  await cache.put('/', page)
+}
+
+// Install event - if anything fails to cache, the install fails too, and the
+// previous version stays active with its own cache intact
+self.addEventListener('install', (event) => {
+  event.waitUntil(precache().then(() => self.skipWaiting()))
 })
 
 // Activate event - clean up old caches
@@ -58,7 +64,9 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches
-      .match(event.request)
+      // Scripts are requested with an Origin header that precaching doesn't
+      // send, so a `Vary: Origin` response would never match without this
+      .match(event.request, { ignoreVary: true })
       .then((response) => {
         // Cache hit - return response
         if (response) {
