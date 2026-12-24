@@ -19,6 +19,8 @@ export default defineConfig({
   theme: {
     extend: {
       breakpoints: { sm: '40rem', md: '48rem', lg: '64rem' },
+      // This project asks for 48px touch targets; Verdant's default is 44px
+      recipes: { button: { base: { minHeight: '48px' } } },
     },
   },
 
