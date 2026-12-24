@@ -59,7 +59,7 @@ function App() {
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        bg: 'bg.canvas',
+        bg: 'surface.100',
       })}
     >
       <Header
@@ -67,7 +67,7 @@ function App() {
         hasGpsSignal={!!position && !loading}
       />
 
-      <main className={css({ flex: 1, padding: '4' })}>
+      <main className={css({ flex: 1, paddingBlock: '4' })}>
         <div className={container()}>
           {!locationPermissionGranted ? (
             <MemoizedLocationPermissionPrompt
@@ -78,12 +78,12 @@ function App() {
               {error && (
                 <div
                   className={css({
-                    bg: 'bg.error',
+                    bg: 'surface.200',
                     border: '2px solid',
-                    borderColor: 'border.error',
-                    color: 'fg.error',
+                    borderColor: 'critical',
+                    color: 'critical',
                     padding: '4',
-                    borderRadius: 'l2',
+                    borderRadius: 'md',
                     marginBottom: '4',
                   })}
                   role="alert"
@@ -92,42 +92,37 @@ function App() {
                 </div>
               )}
 
-              {loading &&
-                !position &&
-                (() => {
-                  const cardStyles = card()
-                  return (
+              {loading && !position && (
+                <div className={cx(card(), css({ marginBottom: '4' }))}>
+                  <div
+                    className={css({ textAlign: 'center' })}
+                    role="status"
+                    aria-label="Requesting location access"
+                    aria-live="polite"
+                  >
                     <div
-                      className={cx(
-                        cardStyles.root,
-                        css({ marginBottom: '4' })
-                      )}
+                      className={css({
+                        fontSize: 'displaySm',
+                        lineHeight: 'displaySm',
+                        marginBottom: '2',
+                      })}
                     >
-                      <div
-                        className={cx(
-                          cardStyles.body,
-                          css({ textAlign: 'center' })
-                        )}
-                        role="status"
-                        aria-label="Requesting location access"
-                        aria-live="polite"
-                      >
-                        <div
-                          className={css({ fontSize: 'xl', marginBottom: '2' })}
-                        >
-                          <span aria-hidden="true">📍</span> Requesting location
-                          access...
-                        </div>
-                        <div
-                          className={css({ fontSize: 'sm', color: 'fg.muted' })}
-                        >
-                          Please allow location access in your browser to see
-                          your position
-                        </div>
-                      </div>
+                      <span aria-hidden="true">📍</span> Requesting location
+                      access...
                     </div>
-                  )
-                })()}
+                    <div
+                      className={css({
+                        fontSize: 'bodySm',
+                        lineHeight: 'bodySm',
+                        color: 'ink.muted',
+                      })}
+                    >
+                      Please allow location access in your browser to see your
+                      position
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {position ? (
                 <>
@@ -141,46 +136,38 @@ function App() {
                 </>
               ) : (
                 <>
-                  {(() => {
-                    const cardStyles = card()
-                    return (
+                  <div className={cx(card(), css({ marginBottom: '4' }))}>
+                    <div className={css({ textAlign: 'center' })}>
                       <div
-                        className={cx(
-                          cardStyles.root,
-                          css({ marginBottom: '4' })
-                        )}
+                        className={css({
+                          fontSize: { base: '3rem', md: '3.75rem' },
+                          lineHeight: '1',
+                          fontWeight: '700',
+                          color: 'ink.muted',
+                          marginBottom: '2',
+                        })}
                       >
-                        <div
-                          className={cx(
-                            cardStyles.body,
-                            css({ textAlign: 'center' })
-                          )}
+                        --{' '}
+                        <span
+                          className={css({
+                            fontSize: 'displayLg',
+                            lineHeight: 'displayLg',
+                          })}
                         >
-                          <div
-                            className={css({
-                              fontSize: { base: '5xl', md: '6xl' },
-                              fontWeight: 'bold',
-                              color: 'fg.subtle',
-                              marginBottom: '2',
-                            })}
-                          >
-                            --{' '}
-                            <span className={css({ fontSize: '3xl' })}>
-                              {unit}
-                            </span>
-                          </div>
-                          <div
-                            className={css({
-                              fontSize: 'sm',
-                              color: 'fg.muted',
-                            })}
-                          >
-                            Waiting for GPS signal...
-                          </div>
-                        </div>
+                          {unit}
+                        </span>
                       </div>
-                    )
-                  })()}
+                      <div
+                        className={css({
+                          fontSize: 'bodySm',
+                          lineHeight: 'bodySm',
+                          color: 'ink.muted',
+                        })}
+                      >
+                        Waiting for GPS signal...
+                      </div>
+                    </div>
+                  </div>
                   <MemoizedMap position={null} />
                 </>
               )}

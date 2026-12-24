@@ -1,42 +1,24 @@
 import { defineConfig } from '@pandacss/dev'
-import { createPreset } from '@park-ui/panda-preset'
-import blue from '@park-ui/panda-preset/colors/blue'
-import slate from '@park-ui/panda-preset/colors/slate'
+import { verdantPreset } from '@sustainablewebsites/verdant-design'
 
 export default defineConfig({
   // Whether to use css reset
   preflight: true,
 
-  // Use ParkUI preset for polished design system
-  presets: [
-    createPreset({
-      accentColor: blue,
-      grayColor: slate,
-      radius: 'md',
-    }),
-  ],
+  // preset-base supplies utilities and conditions such as `_hover`.
+  // Verdant supplies the tokens, recipes, layout patterns and themes.
+  presets: ['@pandacss/preset-base', verdantPreset],
 
   // Where to look for your css declarations
-  include: [
-    './src/**/*.{js,jsx,ts,tsx}',
-    './app/**/*.{js,jsx,ts,tsx}',
-    './node_modules/@park-ui/panda-preset/dist/**/*.js',
-  ],
+  include: ['./src/**/*.{js,jsx,ts,tsx}', './app/**/*.{js,jsx,ts,tsx}'],
 
   // Files to exclude
   exclude: [],
 
-  // Mobile-first breakpoints
+  // Verdant's `container` pattern uses `md`, so these must stay
   theme: {
     extend: {
-      tokens: {
-        fonts: {
-          body: {
-            value:
-              '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-          },
-        },
-      },
+      breakpoints: { sm: '40rem', md: '48rem', lg: '64rem' },
     },
   },
 

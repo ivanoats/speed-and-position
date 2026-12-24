@@ -1,5 +1,4 @@
 import { css } from '../../../styled-system/css'
-import { link } from '../../../styled-system/recipes'
 
 /**
  * Footer component - Attribution and links
@@ -9,19 +8,22 @@ export function Footer() {
   return (
     <footer
       className={css({
-        bg: 'bg.subtle',
+        bg: 'surface.200',
         padding: '4',
         textAlign: 'center',
         marginTop: 'auto',
         borderTop: '1px solid',
-        borderColor: 'border.subtle',
+        borderTopColor: 'border',
       })}
     >
-      <div className={css({ fontSize: 'sm', color: 'fg.muted' })}>
-        Made with ♥ by{' '}
-        <a href="https://www.ivanstorck.com" className={link()}>
-          Ivan Storck
-        </a>
+      <div
+        className={css({
+          fontSize: 'bodySm',
+          lineHeight: 'bodySm',
+          color: 'ink.muted',
+        })}
+      >
+        Made with ♥ by <a href="https://www.ivanstorck.com">Ivan Storck</a>
       </div>
     </footer>
   )

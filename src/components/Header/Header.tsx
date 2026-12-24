@@ -17,19 +17,28 @@ export function Header({ onSettingsClick, hasGpsSignal = false }: HeaderProps) {
   return (
     <header
       className={css({
-        bg: 'accent.default',
-        color: 'white',
+        bg: 'surface.200',
+        color: 'ink',
         padding: '4',
         position: 'sticky',
         top: 0,
         zIndex: 10,
-        boxShadow: 'md',
+        borderBottom: '1px solid',
+        borderBottomColor: 'border',
+        boxShadow: 'sm',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
       })}
     >
-      <h1 className={css({ fontSize: '2xl', fontWeight: 'bold', margin: 0 })}>
+      <h1
+        className={css({
+          fontSize: 'displayMd',
+          lineHeight: 'displayMd',
+          fontWeight: '700',
+          margin: 0,
+        })}
+      >
         Speed & Location
       </h1>
 
@@ -37,7 +46,8 @@ export function Header({ onSettingsClick, hasGpsSignal = false }: HeaderProps) {
         {hasGpsSignal && (
           <div
             className={css({
-              fontSize: 'xl',
+              fontSize: 'displaySm',
+              lineHeight: 'displaySm',
               display: 'flex',
               alignItems: 'center',
             })}
@@ -53,19 +63,8 @@ export function Header({ onSettingsClick, hasGpsSignal = false }: HeaderProps) {
             type="button"
             onClick={onSettingsClick}
             className={cx(
-              button({ variant: 'ghost', size: 'md' }),
-              css({
-                color: 'white',
-                borderColor: 'white',
-                border: '2px solid',
-                _hover: {
-                  bg: 'rgba(255, 255, 255, 0.15)',
-                },
-                _active: {
-                  bg: 'rgba(255, 255, 255, 0.25)',
-                },
-                touchAction: 'manipulation',
-              })
+              button({ variant: 'secondary' }),
+              css({ touchAction: 'manipulation' })
             )}
             aria-label="Open settings"
           >

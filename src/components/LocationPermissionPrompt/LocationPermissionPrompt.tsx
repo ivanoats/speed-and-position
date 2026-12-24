@@ -1,4 +1,5 @@
 import { css, cx } from '../../../styled-system/css'
+import { stack } from '../../../styled-system/patterns'
 import { card, button } from '../../../styled-system/recipes'
 
 interface LocationPermissionPromptProps {
@@ -12,21 +13,21 @@ interface LocationPermissionPromptProps {
 export function LocationPermissionPrompt({
   onRequestPermission,
 }: LocationPermissionPromptProps) {
-  const cardStyles = card()
   return (
     <div
       className={cx(
-        cardStyles.root,
+        card(),
         css({
           maxWidth: '500px',
           margin: '0 auto',
         })
       )}
     >
-      <div className={cx(cardStyles.header, css({ textAlign: 'center' }))}>
+      <div className={css({ textAlign: 'center' })}>
         <div
           className={css({
-            fontSize: '4xl',
+            fontSize: 'displayLg',
+            lineHeight: 'displayLg',
             marginBottom: '4',
           })}
           aria-hidden="true"
@@ -34,18 +35,24 @@ export function LocationPermissionPrompt({
           📍🚗
         </div>
 
-        <h2 className={cx(cardStyles.title, css({ fontSize: '2xl' }))}>
+        <h2
+          className={css({
+            fontSize: 'displayMd',
+            lineHeight: 'displayMd',
+            fontWeight: '600',
+            marginBottom: '4',
+          })}
+        >
           Welcome to Speed & Position
         </h2>
       </div>
 
-      <div className={cx(cardStyles.body, css({ textAlign: 'center' }))}>
+      <div className={css({ textAlign: 'center' })}>
         <p
           className={css({
-            fontSize: 'lg',
-            color: 'fg.default',
+            fontSize: 'displaySm',
+            lineHeight: 'displaySm',
             marginBottom: '4',
-            lineHeight: '1.6',
           })}
         >
           This mapping app shows you how fast you're going and where you are in
@@ -54,10 +61,8 @@ export function LocationPermissionPrompt({
 
         <p
           className={css({
-            fontSize: 'md',
-            color: 'fg.muted',
+            color: 'ink.muted',
             marginBottom: '6',
-            lineHeight: '1.6',
           })}
         >
           To provide this functionality, we need access to your device's
@@ -66,16 +71,11 @@ export function LocationPermissionPrompt({
         </p>
       </div>
 
-      <div
-        className={cx(
-          cardStyles.footer,
-          css({ flexDirection: 'column', gap: '3' })
-        )}
-      >
+      <div className={stack({ gap: '3' })}>
         <button
           onClick={onRequestPermission}
           className={cx(
-            button({ variant: 'solid', size: 'lg' }),
+            button({ variant: 'primary' }),
             css({
               width: '100%',
             })
@@ -86,8 +86,9 @@ export function LocationPermissionPrompt({
 
         <p
           className={css({
-            fontSize: 'sm',
-            color: 'fg.subtle',
+            fontSize: 'bodySm',
+            lineHeight: 'bodySm',
+            color: 'ink.muted',
             textAlign: 'center',
           })}
         >

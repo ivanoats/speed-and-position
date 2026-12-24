@@ -1,7 +1,7 @@
 // Service Worker for Progressive Web App
 // Provides offline support and caching for Speed and Position app
 
-const CACHE_NAME = 'speed-and-position-v1'
+const CACHE_NAME = 'speed-and-position-v2'
 const urlsToCache = ['/', '/index.html', '/manifest.json']
 
 // Install event - cache essential resources

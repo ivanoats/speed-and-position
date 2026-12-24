@@ -189,4 +189,4 @@ MIT
 
 ---
 
-Made with ♥ using ParkUI
+Made with ♥ using [Verdant](https://verdant-design.org/)

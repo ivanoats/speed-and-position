@@ -147,14 +147,19 @@ export function Map({ position }: MapProps) {
       ref={gestureRef}
       className={css({
         marginTop: '4',
-        borderRadius: 'l2',
+        borderRadius: 'md',
         overflow: 'hidden',
         height: { base: '300px', md: '400px', lg: '500px' },
         width: '100%',
         border: '2px solid',
-        borderColor: 'border.subtle',
+        borderColor: 'border',
         position: 'relative',
-        bg: 'bg.subtle',
+        // Leaflet's layers go up to z-index 1000. Keep them inside the map, so
+        // they stay below the sticky header and the settings dialog.
+        isolation: 'isolate',
+        // Shows through the light checkerboard drawn below while tiles load,
+        // so it stays light in both themes
+        bg: '#f5f5f5',
       })}
       role="region"
       aria-label="Interactive map"
@@ -173,12 +178,14 @@ export function Map({ position }: MapProps) {
             transform: 'translateX(-50%)',
             bg: 'rgba(0, 0, 0, 0.8)',
             color: 'white',
-            padding: '2 4',
+            paddingBlock: '2',
+            paddingInline: '4',
             borderRadius: 'md',
             zIndex: 1000,
-            fontSize: 'sm',
-            fontWeight: 'semibold',
-            boxShadow: 'lg',
+            fontSize: 'bodySm',
+            lineHeight: 'bodySm',
+            fontWeight: '600',
+            boxShadow: 'sm',
             animation: 'fadeIn 0.3s ease',
           })}
           role="status"
@@ -194,28 +201,30 @@ export function Map({ position }: MapProps) {
             top: '50%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
-            bg: 'rgba(255, 255, 255, 0.95)',
+            bg: 'surface.200',
+            color: 'ink',
             padding: '4',
             borderRadius: 'md',
-            boxShadow: 'lg',
+            boxShadow: 'sm',
             zIndex: 1000,
             textAlign: 'center',
             maxWidth: '80%',
             border: '2px solid',
-            borderColor: 'orange.500',
+            borderColor: 'warning',
           })}
         >
           <div
             className={css({
-              fontSize: 'lg',
-              fontWeight: 'bold',
-              color: 'orange.700',
+              fontSize: 'displaySm',
+              lineHeight: 'displaySm',
+              fontWeight: '700',
+              color: 'warning',
               marginBottom: '2',
             })}
           >
             ⚠️ Map Tiles Blocked
           </div>
-          <div className={css({ fontSize: 'sm', color: 'fg.default' })}>
+          <div className={css({ fontSize: 'bodySm', lineHeight: 'bodySm' })}>
             Map tiles are blocked by a browser extension.
             <br />
             Please disable your ad blocker for this site to see the map.
@@ -287,8 +296,10 @@ export function Map({ position }: MapProps) {
               Accuracy: {position.accuracy.toFixed(0)}m<br />
               <span
                 className={css({
-                  fontSize: 'xs',
-                  color: 'fg.muted',
+                  fontSize: 'label',
+                  lineHeight: 'label',
+                  // Leaflet's popup is white in every theme
+                  color: '#333',
                   marginTop: '1',
                   display: 'block',
                 })}
