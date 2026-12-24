@@ -81,9 +81,12 @@ self.addEventListener('fetch', (event) => {
           // Clone the response
           const responseToCache = response.clone()
 
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache)
-          })
+          caches
+            .open(CACHE_NAME)
+            .then((cache) => cache.put(event.request, responseToCache))
+            .catch((err) => {
+              console.error('Service Worker: Failed to cache response', err)
+            })
 
           return response
         })
