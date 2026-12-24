@@ -15,7 +15,6 @@ export interface LocationInfoProps {
  */
 export function LocationInfo({ position }: LocationInfoProps) {
   const [isExpanded, setIsExpanded] = useState(false)
-  const cardStyles = card()
 
   // Touch gesture support for mobile
   const ref = useTouchGestures<HTMLDivElement>({
@@ -27,12 +26,12 @@ export function LocationInfo({ position }: LocationInfoProps) {
     <div
       ref={ref}
       className={cx(
-        cardStyles.root,
+        card(),
         css({
           cursor: 'pointer',
           transition: 'all 0.3s ease',
           _hover: {
-            boxShadow: 'lg',
+            borderColor: 'accent',
           },
         })
       )}
@@ -50,23 +49,29 @@ export function LocationInfo({ position }: LocationInfoProps) {
       }}
     >
       <div
-        className={cx(
-          cardStyles.header,
-          css({
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            paddingBottom: isExpanded ? '3' : '0',
-          })
-        )}
+        className={css({
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          paddingBottom: isExpanded ? '3' : '0',
+        })}
       >
-        <h2 className={cardStyles.title}>Location</h2>
+        <h2
+          className={css({
+            fontSize: 'displaySm',
+            lineHeight: 'displaySm',
+            fontWeight: '600',
+          })}
+        >
+          Location
+        </h2>
         <span
           className={css({
-            fontSize: '2xl',
+            fontSize: 'displayMd',
+            lineHeight: 'displayMd',
             transition: 'transform 0.3s ease',
             transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
-            color: 'fg.muted',
+            color: 'ink.muted',
           })}
           aria-hidden="true"
         >
@@ -75,12 +80,7 @@ export function LocationInfo({ position }: LocationInfoProps) {
       </div>
 
       {isExpanded && (
-        <div
-          className={cx(
-            cardStyles.body,
-            css({ fontSize: 'sm', color: 'fg.default' })
-          )}
-        >
+        <div className={css({ fontSize: 'bodySm', lineHeight: 'bodySm' })}>
           <div className={css({ marginBottom: '2' })}>
             <strong>Latitude:</strong> {position.latitude.toFixed(6)}
           </div>
@@ -95,9 +95,8 @@ export function LocationInfo({ position }: LocationInfoProps) {
               marginTop: '3',
               paddingTop: '3',
               borderTop: '1px solid',
-              borderColor: 'border.subtle',
-              fontSize: 'xs',
-              color: 'fg.subtle',
+              borderTopColor: 'border',
+              color: 'ink.muted',
               textAlign: 'center',
             })}
           >
@@ -109,14 +108,12 @@ export function LocationInfo({ position }: LocationInfoProps) {
       {!isExpanded && (
         <div
           id="location-hint"
-          className={cx(
-            cardStyles.body,
-            css({
-              fontSize: 'xs',
-              color: 'fg.subtle',
-              paddingTop: '2',
-            })
-          )}
+          className={css({
+            fontSize: 'bodySm',
+            lineHeight: 'bodySm',
+            color: 'ink.muted',
+            paddingTop: '2',
+          })}
         >
           Tap to view coordinates • Swipe up to expand
         </div>

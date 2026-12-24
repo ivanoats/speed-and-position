@@ -5,7 +5,7 @@ This is a mobile-first designed web app
 Optimize for the ilities:
 Usability, Performance, Accessibility, Maintainability, Security, and Sustainability
 
-Use the ParkUI design system <https://park-ui.com/>
+Use the Verdant design system <https://verdant-design.org/>
 
 Use ReactJS and NodeJS
 

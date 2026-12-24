@@ -1,6 +1,6 @@
 import { Dialog } from '@ark-ui/react'
 import { css, cx } from '../../../styled-system/css'
-import { dialog, button } from '../../../styled-system/recipes'
+import { card, button } from '../../../styled-system/recipes'
 import type { SpeedUnit } from '../../hooks/useSpeedCalculation'
 
 export interface SettingsProps {
@@ -12,7 +12,7 @@ export interface SettingsProps {
 
 /**
  * Settings component - Modal dialog for app preferences
- * Mobile-friendly with Ark UI Dialog and ParkUI styling
+ * Mobile-friendly with Ark UI Dialog and Verdant styling
  *
  * @param isOpen - Whether the dialog is open
  * @param onClose - Callback when dialog is closed
@@ -25,18 +25,59 @@ export function Settings({
   unit,
   onUnitChange,
 }: SettingsProps) {
-  const dialogStyles = dialog()
   return (
     <Dialog.Root
       open={isOpen}
       onOpenChange={(details) => !details.open && onClose()}
     >
-      <Dialog.Backdrop className={dialogStyles.backdrop} />
-      <Dialog.Positioner className={dialogStyles.positioner}>
-        <Dialog.Content className={dialogStyles.content}>
-          <Dialog.Title className={dialogStyles.title}>Settings</Dialog.Title>
+      <Dialog.Backdrop
+        className={css({
+          position: 'fixed',
+          inset: '0',
+          zIndex: 20,
+          bg: 'rgba(0, 0, 0, 0.5)',
+        })}
+      />
+      <Dialog.Positioner
+        className={css({
+          position: 'fixed',
+          inset: '0',
+          zIndex: 20,
+          display: 'flex',
+          padding: '4',
+          overflowY: 'auto',
+        })}
+      >
+        <Dialog.Content
+          className={cx(
+            card(),
+            css({
+              width: '100%',
+              maxWidth: '448px',
+              margin: 'auto',
+              boxShadow: 'sm',
+            })
+          )}
+        >
+          <Dialog.Title
+            className={css({
+              fontSize: 'displaySm',
+              lineHeight: 'displaySm',
+              fontWeight: '600',
+              marginBottom: '2',
+            })}
+          >
+            Settings
+          </Dialog.Title>
 
-          <Dialog.Description className={dialogStyles.description}>
+          <Dialog.Description
+            className={css({
+              fontSize: 'bodySm',
+              lineHeight: 'bodySm',
+              color: 'ink.muted',
+              marginBottom: '4',
+            })}
+          >
             Configure your preferences for the Speed & Location app.
           </Dialog.Description>
 
@@ -44,10 +85,10 @@ export function Settings({
             <label
               className={css({
                 display: 'block',
-                fontSize: 'sm',
+                fontSize: 'bodySm',
+                lineHeight: 'bodySm',
                 fontWeight: '600',
                 marginBottom: '2',
-                color: 'fg.default',
               })}
             >
               Speed Unit
@@ -58,8 +99,7 @@ export function Settings({
                 onClick={() => onUnitChange('mph')}
                 className={cx(
                   button({
-                    variant: unit === 'mph' ? 'solid' : 'outline',
-                    size: 'md',
+                    variant: unit === 'mph' ? 'primary' : 'secondary',
                   }),
                   css({
                     flex: 1,
@@ -74,8 +114,7 @@ export function Settings({
                 onClick={() => onUnitChange('kph')}
                 className={cx(
                   button({
-                    variant: unit === 'kph' ? 'solid' : 'outline',
-                    size: 'md',
+                    variant: unit === 'kph' ? 'primary' : 'secondary',
                   }),
                   css({
                     flex: 1,
@@ -92,7 +131,7 @@ export function Settings({
             <button
               type="button"
               className={cx(
-                button({ variant: 'solid', size: 'md' }),
+                button({ variant: 'primary' }),
                 css({
                   width: '100%',
                   touchAction: 'manipulation',

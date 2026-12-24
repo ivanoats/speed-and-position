@@ -18,27 +18,33 @@ export function SpeedDisplay({
   unit = 'mph',
   onToggleUnit,
 }: SpeedDisplayProps) {
-  const cardStyles = card()
   return (
-    <div className={cx(cardStyles.root, css({ marginBottom: '4' }))}>
-      <div className={cx(cardStyles.body, css({ textAlign: 'center' }))}>
+    <div className={cx(card(), css({ marginBottom: '4' }))}>
+      <div className={css({ textAlign: 'center' })}>
         <div
           className={css({
-            fontSize: { base: '5xl', md: '6xl' },
-            fontWeight: 'bold',
-            color: 'accent.default',
+            fontSize: { base: '3rem', md: '3.75rem' },
+            lineHeight: '1',
+            fontWeight: '700',
+            color: 'accent',
             marginBottom: '2',
           })}
         >
           {speed.toFixed(1)}{' '}
-          <span className={css({ fontSize: '3xl', color: 'fg.muted' })}>
+          <span
+            className={css({
+              fontSize: 'displayLg',
+              lineHeight: 'displayLg',
+              color: 'ink.muted',
+            })}
+          >
             {unit}
           </span>
         </div>
         {onToggleUnit && (
           <button
             onClick={onToggleUnit}
-            className={button({ variant: 'outline', size: 'sm' })}
+            className={button({ variant: 'secondary' })}
           >
             Switch to {unit === 'mph' ? 'KPH' : 'MPH'}
           </button>

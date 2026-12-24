@@ -4,8 +4,8 @@
   "description": "Track your speed and location in real-time",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#2563eb",
+  "background_color": "#faf8f3",
+  "theme_color": "#ffffff",
   "orientation": "any",
   "categories": ["navigation", "utilities"],
   "icons": [
